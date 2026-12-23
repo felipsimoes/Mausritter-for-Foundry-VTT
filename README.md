@@ -1,4 +1,10 @@
 > **Fork em português do Brasil.** Baseado em [apoapostolov/Mausritter-for-Foundry-VTT](https://github.com/apoapostolov/Mausritter-for-Foundry-VTT) 14.0.1. Mudanças: interface e compêndios traduzidos para pt-BR e rolagem de dano ao clicar no cartão de uma arma. Tradução não oficial.
+>
+> **Instalação:** no Foundry v14, em **Game Systems → Install System**, cole este endereço em **Manifest URL**:
+>
+> `https://github.com/felipsimoes/Mausritter-for-Foundry-VTT/releases/latest/download/system.json`
+>
+> Este fork usa o mesmo ID do sistema original (`mausritter`), então substitui o original se ele já estiver instalado.
 
 <p align="center">
   <img src="docs/icon-128.png" alt="Mausritter for Foundry VTT icon" width="128">

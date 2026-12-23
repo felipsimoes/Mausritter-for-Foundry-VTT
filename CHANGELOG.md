@@ -1,5 +1,13 @@
 # Changelog
 
+## 14.0.1-ptbr.1 - 2026-12-23
+
+Primeiro release do fork em português do Brasil, baseado na 14.0.1.
+
+- Interface, criação de personagem e compêndios traduzidos para pt-BR.
+- Clicar no cartão de uma arma abre a rolagem de dano, com o dado de cada opção.
+- Macros de clima, hex e NPC do compêndio atualizadas para o Foundry v14.
+
 ## Unreleased
 
 14.0.1. Not released.
