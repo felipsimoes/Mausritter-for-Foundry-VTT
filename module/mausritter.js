@@ -61,12 +61,12 @@ Hooks.once("init", async function () {
   CONFIG.MAUSRITTER = {};
   CONFIG.MAUSRITTER.tables = {
     tables: "tables",
-    birthsign: "Birthsign",
-    physicalDetail: "Physical detail",
-    coatPattern: "Mousy Coat Pattern",
-    coatColor: "Mousy Coat Color",
-    firstName: "Mousy Names - Birthname",
-    lastName: "Mousy Names - Matriname"
+    birthsign: "Signo de Nascimento",
+    physicalDetail: "Detalhe Físico",
+    coatPattern: "Padrão da Pelagem",
+    coatColor: "Cor da Pelagem",
+    firstName: "Nomes de Rato - Primeiro Nome",
+    lastName: "Nomes de Rato - Nome Materno"
   };
 
   const Actors = foundry.documents.collections.Actors;
@@ -134,10 +134,10 @@ Hooks.on("renderActorDirectory", (app, html) => {
 async function createMausritterMacro(data, slot) {
   const item = await foundry.documents.Item.fromDropData(data);
   if (!item) {
-    return ui.notifications.warn("You can only create macro buttons for owned Items");
+    return ui.notifications.warn(game.i18n.localize("Maus.MacroOwnedOnly"));
   }
   if (!item.isEmbedded) {
-    return ui.notifications.warn("You can only create macro buttons for owned Items");
+    return ui.notifications.warn(game.i18n.localize("Maus.MacroOwnedOnly"));
   }
 
   const command = `game.mausritter.rollItemMacro("${item.name}");`;
@@ -163,7 +163,7 @@ function rollItemMacro(itemName) {
   if (speaker.token) actor = game.actors.tokens[speaker.token];
   if (!actor) actor = game.actors.get(speaker.actor);
   const item = actor ? actor.items.find((i) => i.name === itemName) : null;
-  if (!item) return ui.notifications.warn(`Your controlled Actor does not have an item named ${itemName}`);
+  if (!item) return ui.notifications.warn(game.i18n.format("Maus.MacroItemMissing", { name: itemName }));
   return actor.rollItem(item.id);
 }
 

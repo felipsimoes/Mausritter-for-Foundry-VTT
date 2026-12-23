@@ -8,217 +8,217 @@ export const ITEMS = {
 
 export const BACKGROUNDS = [
     {
-        name: 'Test subject',
+        name: 'Cobaia',
         items: ["Compendium.mausritter.spells.Zk8WtKad1nbfOrCB", "Compendium.mausritter.armor.kcKH7sBam6En635G"],
         hp: 1,
         pips: 1
     },
     {
-        name: 'Kitchen forager',
+        name: 'Catador de cozinha',
         items: ['Compendium.mausritter.armor.MbCIEp6TzoK08akp', "Compendium.mausritter.gear.OZrpQkk9qrfvE79X"],
         hp: 1,
         pips: 2
     },
     {
-        name: 'Cage dweller',
+        name: 'Morador de gaiola',
         items: ['Compendium.mausritter.spells.u3fkvN7VxSVtEqSb', "Compendium.mausritter.gear.3b4wBjFkoWHTZ4D1"],
         hp: 1,
         pips: 3
     },
     {
-        name: 'Hedge witch',
+        name: 'Bruxo do mato',
         items: ["Compendium.mausritter.spells.CVKTeU3Sm6NRvDvj", 'Compendium.mausritter.gear.h3vmVonEywSKtdjg'],
         hp: 1,
         pips: 4
     },
     {
-        name: 'Leatherworker',
+        name: 'Coureiro',
         items: ['Compendium.mausritter.armor.MbCIEp6TzoK08akp', 'Compendium.mausritter.gear.QXn9R6uDfBWTnQsT'],
         hp: 1,
         pips: 5
     },
     {
-        name: 'Street tough',
+        name: 'Brigão de rua',
         items: ['Compendium.mausritter.weapons.w3BvIQul7s6pwkG8', "Compendium.mausritter.gear.yAW0nmonxXHg34iB"],
         hp: 1,
         pips: 6
     },
     {
-        name: 'Mendicant priest',
+        name: 'Sacerdote mendicante',
         items: ['Compendium.mausritter.spells.0bpvALvoKL2UbQU1', "Compendium.mausritter.gear.is0vgpj8gTf7A8Dh"],
         hp: 2,
         pips: 1
     },
     {
-        name: 'Beetleherd',
+        name: 'Pastor de besouros',
         items: ["Compendium.mausritter.gear.WbznGS06x1gFfJ0X", "Compendium.mausritter.gear.vOqvTbPWoqUbB1yQ"],
         hp: 2,
         pips: 2
     },
     {
-        name: 'Ale brewer',
+        name: 'Cervejeiro',
         items: ["Compendium.mausritter.gear.t4KWOCDfm6L1AIFj", "Compendium.mausritter.gear.Q8VPlUXtYVdzRUbS"],
         hp: 2,
         pips: 3
     },
     {
-        name: 'Fishermouse',
+        name: 'Rato pescador',
         items: ["Compendium.mausritter.gear.0yCyJ6ADcFo6h08F", 'Compendium.mausritter.weapons.kZVwXUFnlj4xi7zi'],
         hp: 2,
         pips: 4
     },
     {
-        name: 'Blacksmith',
+        name: 'Ferreiro',
         items: ['Compendium.mausritter.weapons.LIkXPQid5FNuX393', "Compendium.mausritter.gear.EW1wFKynBHddyyGq"],
         hp: 2,
         pips: 5
     },
     {
-        name: 'Wireworker',
+        name: 'Artesão de arame',
         items: ["Compendium.mausritter.gear.TJEiqBJXGRuiOHEQ", "Compendium.mausritter.gear.4earZoyzJPwEnauz"],
         hp: 2,
         pips: 6
     },
     {
-        name: 'Woodcutter',
+        name: 'Lenhador',
         items: ['Compendium.mausritter.weapons.2gK7hXzu3TDGllTK', "Compendium.mausritter.gear.zd7a3t2PWGbTuMyt"],
         hp: 3,
         pips: 1
     },
     {
-        name: 'Bat cultist',
+        name: 'Cultista do morcego',
         items: ["Compendium.mausritter.spells.PDHmM25EL2ywt157", "Compendium.mausritter.gear.UYBlJt4TrBfa6cCV"],
         hp: 3,
         pips: 2
     },
     {
-        name: 'Tin miner',
+        name: 'Minerador de estanho',
         items: ['Compendium.mausritter.weapons.HqrIfbl7JpRpC0tQ', "Compendium.mausritter.gear.BtSLesZiZQOt9yhj"],
         hp: 3,
         pips: 3
     },
     {
-        name: 'Trash collector',
+        name: 'Catador de lixo',
         items: ['Compendium.mausritter.weapons.6tTCXWnqP2CK8IDe', "Compendium.mausritter.gear.A8tlvt6vgRHmIN91"],
         hp: 3,
         pips: 4
     },
     {
-        name: 'Wall rover',
+        name: 'Andarilho das paredes',
         items: ["Compendium.mausritter.gear.zo3tuzkhjPuYkAOG", "Compendium.mausritter.gear.e4SXeMrmG7TbLyRc"],
         hp: 3,
         pips: 5
     },
     {
-        name: 'Merchant',
+        name: 'Mercador',
         items: ["Compendium.mausritter.gear.nuK5O2X68yGQQ3k3", "Compendium.mausritter.gear.k4VMEXr5yyhlSF2c"],
         hp: 3,
         pips: 6
     },
     {
-        name: 'Raft crew',
+        name: 'Balseiro',
         items: ['Compendium.mausritter.weapons.LIkXPQid5FNuX393', "Compendium.mausritter.gear.KppUOvvn8XrFP5yG"],
         hp: 4,
         pips: 1
     },
     {
-        name: 'Worm wrangler',
+        name: 'Domador de minhocas',
         items: ["Compendium.mausritter.gear.vOqvTbPWoqUbB1yQ", "Compendium.mausritter.gear.wDXdllAA6LjjCT6e"],
         hp: 4,
         pips: 2
     },
     {
-        name: 'Sparrow rider',
+        name: 'Cavaleiro de pardal',
         items: ["Compendium.mausritter.gear.zo3tuzkhjPuYkAOG", "Compendium.mausritter.gear.KN1j3bP1rAYXwh1R"],
         hp: 4,
         pips: 3
     },
     {
-        name: 'Sewer guide',
+        name: 'Guia dos esgotos',
         items: ["Compendium.mausritter.gear.EW1wFKynBHddyyGq", "Compendium.mausritter.gear.e4SXeMrmG7TbLyRc"],
         hp: 4,
         pips: 4
     },
     {
-        name: 'Prison guard',
+        name: 'Guarda de prisão',
         items: ["Compendium.mausritter.gear.QgYJojJerwXayQQV", 'Compendium.mausritter.weapons.Ttuqe7BGihXRLziq'],
         hp: 4,
         pips: 5
     },
     {
-        name: 'Fungus farmer',
+        name: 'Cultivador de fungos',
         items: ["Compendium.mausritter.gear.TGNSgaCQsssts5os", "Compendium.mausritter.gear.ZsmzHWLCNH9M2L15"],
         hp: 4,
         pips: 6
     },
     {
-        name: 'Dam builder',
+        name: 'Construtor de represas',
         items: ["Compendium.mausritter.gear.Ln1kjNNNetZBPJOd", "Compendium.mausritter.gear.KppUOvvn8XrFP5yG"],
         hp: 5,
         pips: 1
     },
     {
-        name: 'Cartographer',
+        name: 'Cartógrafo',
         items: ["Compendium.mausritter.gear.8EMr2YGvQjhg3lej", "Compendium.mausritter.gear.3VafgHWZBnAFj8M3"],
         hp: 5,
         pips: 2
     },
     {
-        name: 'Trap thief',
+        name: 'Ladrão de ratoeiras',
         items: ["Compendium.mausritter.gear.EmOPMHKtWMua1zhF", "Compendium.mausritter.gear.0kVNBhOCRAWetQGb"],
         hp: 5,
         pips: 3
     },
     {
-        name: 'Vagabond',
+        name: 'Vagabundo',
         items: ["Compendium.mausritter.gear.vjwIDZpIeczbKbW3", "Compendium.mausritter.gear.U8zT0oNputtkmoKZ"],
         hp: 5,
         pips: 4
     },
     {
-        name: 'Grain farmer',
+        name: 'Agricultor de grãos',
         items: ['Compendium.mausritter.weapons.Ttuqe7BGihXRLziq', "Compendium.mausritter.gear.2ibdQuqqcDrkdvTs"],
         hp: 5,
         pips: 5
     },
     {
-        name: 'Message runner',
+        name: 'Mensageiro',
         items: ["Compendium.mausritter.gear.8GMxZ1TCbhWQmwsv", "Compendium.mausritter.gear.PUc63ut2mgqUyGKs"],
         hp: 5,
         pips: 6
     },
     {
-        name: 'Troubadour',
+        name: 'Trovador',
         items: ["Compendium.mausritter.gear.k9kmk6zA3u9IbHqJ", "Compendium.mausritter.gear.H72u8auTR4p0A1cU"],
         hp: 6,
         pips: 1
     },
     {
-        name: 'Gambler',
+        name: 'Apostador',
         items: ["Compendium.mausritter.gear.V4ChlJOFAJg1TEtu", "Compendium.mausritter.gear.A8tlvt6vgRHmIN91"],
         hp: 6,
         pips: 2
     },
     {
-        name: 'Sap tapper',
+        name: 'Coletor de seiva',
         items: ["Compendium.mausritter.gear.Qx4VmVHXNmyacUkL", "Compendium.mausritter.gear.KppUOvvn8XrFP5yG"],
         hp: 6,
         pips: 3
     },
     {
-        name: 'Bee keeper',
+        name: 'Apicultor',
         items: ["Compendium.mausritter.gear.vQIpvCoaRe23aq4g", "Compendium.mausritter.gear.0yCyJ6ADcFo6h08F"],
         hp: 6,
         pips: 4
     },
     {
-        name: 'Librarian',
+        name: 'Bibliotecário',
         items: ["Compendium.mausritter.gear.jlvULohSiRf5ySqe", "Compendium.mausritter.gear.8EMr2YGvQjhg3lej"],
         hp: 6,
         pips: 5
     },
     {
-        name: 'Pauper noblemouse',
+        name: 'Rato nobre empobrecido',
         items: ["Compendium.mausritter.gear.tBrL4wxGqs7pmLVi", "Compendium.mausritter.gear.l1GnC3gatjidKix9"],
         hp: 6,
         pips: 6

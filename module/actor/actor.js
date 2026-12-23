@@ -1,4 +1,4 @@
-import { promptDialog, promptSelect } from "../dialog.js";
+import { promptChoice, promptDialog, promptSelect } from "../dialog.js";
 import { actorArtForType, isPlaceholderArt, MAUS_ART } from "../art.js";
 import { postMausritterChat } from "../chat/post-roll.js";
 
@@ -101,17 +101,7 @@ export class MausritterActor extends Actor {
     const item = this.getEmbeddedDocument("Item", itemId)?.toObject();
     if (!item) return;
 
-    if (item.type == "weapon") {
-      const optionsHtml = `<option value="normal">${game.i18n.localize("Maus.RollNormal")}</option><option value="enhanced">${game.i18n.localize("Maus.RollEnhanced")}</option><option value="impaired">${game.i18n.localize("Maus.RollImpaired")}</option>`;
-      const value = await promptSelect({
-        title: game.i18n.localize("Maus.RollSelectStat"),
-        heading: `${game.i18n.localize("Maus.RollEnhanced")}/${game.i18n.localize("Maus.RollImpaired")}`,
-        id: "enhanced",
-        optionsHtml
-      });
-      if (!value) return;
-      return this.rollWeapon(item, value);
-    }
+    if (item.type == "weapon") return this.rollWeaponDialog(item);
     if (item.type == "spell") {
       const root = await promptDialog({
         title: game.i18n.localize("Maus.RollSelectStat"),
@@ -123,13 +113,37 @@ export class MausritterActor extends Actor {
     return this.chatDesc(item);
   }
 
-  async rollWeapon(item = "", state = ""){
-    let die = (Number(item.system.weapon.selected) === 0 ? item.system.weapon.dmg1 : item.system.weapon.dmg2);
+  /** Pergunta como rolar o dano da arma, mostrando o dado de cada opção. */
+  async rollWeaponDialog(item) {
+    const { dmg1, dmg2 } = item.system.weapon;
+    const normal = game.i18n.localize("Maus.RollNormal");
+    const dice = [...new Set([dmg1, dmg2].filter(Boolean))];
+    const choices = dice.map((die, index) => ({
+      action: `normal${index}`,
+      label: `${normal} (${die})`,
+      icon: "fa-solid fa-dice"
+    }));
+    choices.push(
+      { action: "enhanced", label: `${game.i18n.localize("Maus.RollEnhanced")} (d12)`, icon: "fa-solid fa-angles-up" },
+      { action: "impaired", label: `${game.i18n.localize("Maus.RollImpaired")} (d4)`, icon: "fa-solid fa-angles-down" }
+    );
+    const action = await promptChoice({
+      title: game.i18n.localize("Maus.RollDamageTitle"),
+      heading: foundry.utils.escapeHTML(item.name),
+      choices
+    });
+    if (!action) return;
+    if (action.startsWith("normal")) return this.rollWeapon(item, "normal", dice[Number(action.slice(6))]);
+    return this.rollWeapon(item, action);
+  }
+
+  async rollWeapon(item = "", state = "", chosenDie = ""){
+    let die = chosenDie || (Number(item.system.weapon.selected) === 0 ? item.system.weapon.dmg1 : item.system.weapon.dmg2);
     if (state == "impaired") die = "d4";
     if (state == "enhanced") die = "d12";
     if (!die) die = item.system.weapon.dmg1 || item.system.weapon.dmg2;
     if (!die) {
-      ui.notifications.warn(`${item.name} has no damage die.`);
+      ui.notifications.warn(game.i18n.format("Maus.NoDamageDie", { name: item.name }));
       return;
     }
 
@@ -203,8 +217,8 @@ export class MausritterActor extends Actor {
       item.system.description = "";
     }
   
-    item.system.description = item.system.description.split(game.i18n.localize('Maus.RollDiceKeyword')).join("<strong style='text-decoration:underline' class='red'>"+power+"</strong>");
-    item.system.description = item.system.description.split(game.i18n.localize('Maus.RollSumKeyword')).join("<strong style='text-decoration:underline' class='red'>"+damageRoll._total+"</strong>");
+    item.system.description = item.system.description.split(/\[(?:DADOS|DICE)\]/).join("<strong style='text-decoration:underline' class='red'>"+power+"</strong>");
+    item.system.description = item.system.description.split(/\[(?:SOMA|SUM)\]/).join("<strong style='text-decoration:underline' class='red'>"+damageRoll._total+"</strong>");
     item.system.description += `<div class="roll-usage">${game.i18n.localize("Maus.RollUsage")}: <strong>${usage}</strong></div>`;
     if(miscast){
       let miscastDesc = game.i18n.localize('Maus.RollMiscastDesc');
@@ -412,7 +426,7 @@ export class MausritterActor extends Actor {
       item.system.description += "<br/>";
     }
     if(item.type == "condition"){
-      item.system.description += item.system.desc+"<br/><strong>Clear: </strong>"+item.system.clear;
+      item.system.description += item.system.desc+`<br/><strong>${game.i18n.localize("Maus.CardClear")}: </strong>`+item.system.clear;
     }
 
     var templateData = {

@@ -1869,3 +1869,14 @@ form.application.mausritter {
   outline: 2px solid #161616;
   outline-offset: 2px;
 }
+
+/* Clicar no cartão de uma arma abre a rolagem de dano */
+.mausritter .item-card.is-weapon {
+  cursor: pointer;
+}
+.mausritter .item-card.is-weapon:active {
+  cursor: grabbing;
+}
+.mausritter .item-card.is-weapon:hover {
+  box-shadow: 0 0 6px rgba(22, 22, 22, 0.6);
+}

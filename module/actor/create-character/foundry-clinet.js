@@ -25,14 +25,14 @@ export async function drawFromTable(tableName) {
     const pack = game.packs.get(`mausritter.${CONFIG.MAUSRITTER.tables.tables}`)
         ?? game.packs.find((p) => p.documentName === "RollTable" && p.metadata.name === CONFIG.MAUSRITTER.tables.tables);
     if (!pack) {
-        ui.notifications.warn(`Table ${tableName} not found.`, {});
+        ui.notifications.warn(game.i18n.format("Maus.TableNotFound", { name: tableName }));
         return;
     }
     const inside = await pack.getDocuments();
     const table = inside.find((p) => p.name === tableName);
 
     if (!table) {
-        ui.notifications.warn(`Table ${tableName} not found.`, {});
+        ui.notifications.warn(game.i18n.format("Maus.TableNotFound", { name: tableName }));
         return;
     }
 

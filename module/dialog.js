@@ -41,6 +41,18 @@ export async function promptSelect({ title, heading, id, optionsHtml, okLabel } 
   return root?.querySelector(`#${id}`)?.value ?? null;
 }
 
+/** Diálogo de escolha com um botão por opção. Retorna a `action` clicada, ou null. */
+export async function promptChoice({ title, heading, choices, width = 460 } = {}) {
+  const result = await DialogV2.wait({
+    window: { title },
+    position: { width },
+    content: `<h2>${heading}</h2>`,
+    buttons: choices.map((choice, index) => ({ ...choice, default: index === 0 })),
+    rejectClose: false
+  });
+  return typeof result === "string" ? result : null;
+}
+
 export function tableResultText(result) {
   if (!result) return "";
   return result.name || result.description || "";

@@ -4,7 +4,7 @@ export async function showWeaponChoiceDialog(callback) {
     const template = "systems/mausritter/templates/dialogs/weapon-choice.html";
     const html = await foundry.applications.handlebars.renderTemplate(template);
     const root = await promptDialog({
-        title: "What weapon do you want?",
+        title: game.i18n.localize("Maus.WeaponChoiceTitle"),
         content: html,
         okLabel: "ok"
     });

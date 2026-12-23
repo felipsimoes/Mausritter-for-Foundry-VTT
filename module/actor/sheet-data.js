@@ -127,6 +127,12 @@ export function bindActorSheetListeners(sheet, html) {
     const li = ev.currentTarget.closest(".item");
     sheet.actor.rollItem(li.dataset.itemId, { event: ev });
   });
+  // Clicar em qualquer parte livre do cartão de uma arma abre a rolagem de dano.
+  // O título, os usos, a troca de dado e os controles têm ações próprias.
+  bind(html, ".item-card.is-weapon", "click", (ev) => {
+    if (ev.target.closest(".item-roll, .pip-button, .damage-swap, .item-controls, input")) return;
+    sheet.actor.rollItem(ev.currentTarget.dataset.itemId, { event: ev });
+  });
   bindDelegate(html, "change", ".item-input", (ev) => {
     const input = ev.target.closest(".item-input");
     const li = input.closest(".item");
@@ -173,13 +179,13 @@ export function bindDelegate(html, type, selector, handler) {
 
 export async function promptCreateOwnedItem(sheet, event) {
   const types = ["item", "weapon", "spell", "armor", "condition", "storage"];
-  const optionsHtml = types.map((type) => `<option value="${type}">${type}</option>`).join("");
+  const optionsHtml = types.map((type) => `<option value="${type}">${game.i18n.localize(`TYPES.Item.${type}`)}</option>`).join("");
   const type = await promptSelect({
-    title: "Create Item",
-    heading: "Item Type",
+    title: game.i18n.localize("Maus.CreateItem"),
+    heading: game.i18n.localize("Maus.ItemType"),
     id: "type",
     optionsHtml,
-    okLabel: "Create"
+    okLabel: game.i18n.localize("Maus.Create")
   });
   if (!type) return;
   return createOwnedItem(sheet.actor, event, type);
@@ -190,9 +196,9 @@ export function createOwnedItem(actor, event, type) {
   const header = event.currentTarget;
   const dataset = foundry.utils.duplicate(header?.dataset ?? {});
   delete dataset.type;
-  const label = type ? type.charAt(0).toUpperCase() + type.slice(1) : "Item";
+  const label = game.i18n.localize(`TYPES.Item.${type || "item"}`);
   return actor.createEmbeddedDocuments("Item", [{
-    name: `New ${label}`,
+    name: game.i18n.format("Maus.NewItem", { type: label }),
     type,
     system: dataset
   }]);

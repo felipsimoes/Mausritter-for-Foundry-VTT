@@ -11,7 +11,7 @@ function resultLabel(result) {
 }
 
 function tableTitle(name = "") {
-  if (/^Weather\s/i.test(name)) return "Today's Weather";
+  if (/^(Clima|Weather)\s/i.test(name)) return game.i18n.localize("Maus.TodayWeather");
   return name;
 }
 

@@ -1,7 +1,7 @@
 {
-  "title": "Mausritter",
-  "description": "The unofficial Mausritter system for FoundryVTT.",
-  "version": "14.0.1",
+  "title": "Mausritter (PT-BR)",
+  "description": "Fork em português do Brasil do sistema não oficial de Mausritter para o Foundry VTT.",
+  "version": "14.0.1-ptbr.1",
   "esmodules": [
     "module/mausritter.js"
   ],
@@ -11,7 +11,7 @@
   "packs": [
     {
       "name": "weapons",
-      "label": "Weapons",
+      "label": "Armas",
       "system": "mausritter",
       "path": "packs/weapons",
       "type": "Item",
@@ -23,7 +23,7 @@
     },
     {
       "name": "armor",
-      "label": "Armor",
+      "label": "Armaduras",
       "system": "mausritter",
       "path": "packs/armor",
       "type": "Item",
@@ -35,7 +35,7 @@
     },
     {
       "name": "gear",
-      "label": "Gear",
+      "label": "Equipamentos",
       "system": "mausritter",
       "path": "packs/gear",
       "type": "Item",
@@ -47,7 +47,7 @@
     },
     {
       "name": "conditions",
-      "label": "Conditions",
+      "label": "Condições",
       "system": "mausritter",
       "path": "packs/conditions",
       "type": "Item",
@@ -59,7 +59,7 @@
     },
     {
       "name": "spells",
-      "label": "Spells",
+      "label": "Magias",
       "system": "mausritter",
       "path": "packs/spells",
       "type": "Item",
@@ -71,7 +71,7 @@
     },
     {
       "name": "creatures",
-      "label": "Creatures",
+      "label": "Criaturas",
       "system": "mausritter",
       "path": "packs/creatures",
       "type": "Actor",
@@ -83,7 +83,7 @@
     },
     {
       "name": "tables",
-      "label": "Tables",
+      "label": "Tabelas",
       "system": "mausritter",
       "path": "packs/tables",
       "type": "RollTable",
@@ -95,7 +95,7 @@
     },
     {
       "name": "mausritter-macros",
-      "label": "Mausritter Macros",
+      "label": "Macros de Mausritter",
       "system": "mausritter",
       "path": "packs/mausritter-macros",
       "type": "Macro",
@@ -150,8 +150,6 @@
   },
   "primaryTokenAttribute": "health",
   "url": "https://github.com/apoapostolov/Mausritter-for-Foundry-VTT",
-  "manifest": "https://github.com/apoapostolov/Mausritter-for-Foundry-VTT/releases/latest/download/system.json",
-  "download": "https://github.com/apoapostolov/Mausritter-for-Foundry-VTT/releases/download/v14.0.0/system.zip",
   "license": "LICENSE.txt",
   "id": "mausritter",
   "authors": [

@@ -1,3 +1,5 @@
-2024/07/28-13:59:46.134 1ca4 Recovering log #7
-2024/07/28-13:59:46.138 1ca4 Delete type=0 #7
-2024/07/28-13:59:46.138 1ca4 Delete type=3 #5
+2026/12/23-00:51:34.309 1f6d0 Delete type=3 #1
+2026/12/23-00:51:34.311 1787c Level-0 table #5: started
+2026/12/23-00:51:34.314 1787c Level-0 table #5: 6222 bytes OK
+2026/12/23-00:51:34.315 1787c Delete type=0 #3
+2026/12/23-00:51:34.315 1787c Manual compaction at level-0 from '\x00' @ 72057594037927935 : 1 .. '\xef\xbf\xbf' @ 0 : 0; will stop at (end)

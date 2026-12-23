@@ -50,7 +50,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     return {
       ...actorBase(),
       description: new SchemaField({
-        background: new StringField({ initial: "Description" }),
+        background: new StringField({ initial: "Descrição" }),
         birthsign: new StringField({ initial: "" }),
         coat: new StringField({ initial: "" }),
         look: new StringField({ initial: "" })

@@ -4,7 +4,7 @@ export async function showCreateCharacterDialog(callback) {
     const template = "systems/mausritter/templates/dialogs/create-character.html";
     const html = await foundry.applications.handlebars.renderTemplate(template);
     const root = await promptDialog({
-        title: "What do you want to create?",
+        title: game.i18n.localize("Maus.CreateMouse"),
         content: html,
         okLabel: "ok",
         width: 420

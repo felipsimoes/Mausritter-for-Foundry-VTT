@@ -22,7 +22,7 @@
           <div class="headernamegrid">
             <div class="headerinputtext" style="font-size: 3rem;">{{localize "Maus.ActorName"}}</div>
             <div class="headerinputfield charname" style="font-size: 2rem;flex:3;"><input name="name" class="noborder"
-                type="text" value="{{name}}" placeholder="Name" style="height: auto;" /></div>
+                type="text" value="{{name}}" placeholder="{{localize 'Maus.ActorName'}}" style="height: auto;" /></div>
           </div>
           <div class="seperatorLine"></div>
           <!-- Background -->
@@ -41,7 +41,7 @@
         {{!-- Item Drag Tab --}}
         <div class="item-container" style="width:420px; height:290px;" id="drag-area">
           <div class="item-container-controls">
-            <a class="item-control item-create" title="Create Item" data-type="item"><i class="fas fa-plus"></i>
+            <a class="item-control item-create" title="{{localize 'Maus.CreateItem'}}" data-type="item"><i class="fas fa-plus"></i>
               {{localize "Maus.InventoryAddItem"}}</a>
           </div>
           <!-- Main Paw -->
@@ -82,7 +82,7 @@
           </div>
 
           {{#each items as |item id|}}
-          <div class="item-card item dragItems dropitem"
+          <div class="item-card item dragItems dropitem{{#if item.system.isWeapon}} is-weapon{{/if}}"
             style="width: {{item.system.size.x}}; height: {{item.system.size.y}}; transform: translate3d({{item.system.sheet.currentX}}px,{{item.system.sheet.currentY}}px, 0); z-index: {{item.system.sheet.zIndex}};"
             data-item-id="{{item._id}}" id="{{item._id}}">
             <div class="overlay" id="overlay" style="background-color: {{item.system.color}};"></div>
@@ -144,9 +144,9 @@
             <img src="{{item.img}}" title="{{item.name}}" class="item-card-image"
               style="transform:rotate({{item.system.sheet.rotation}}deg) scale({{item.system.size.aspect}});" />
             <div class="item-controls item-card-chat">
-              <a class="item-control item-rotate" title="Rotate Item"><i class="fas fa-sync-alt"></i></a>
-              <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-              <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+              <a class="item-control item-rotate" title="{{localize 'Maus.RotateItem'}}"><i class="fas fa-sync-alt"></i></a>
+              <a class="item-control item-edit" title="{{localize 'Maus.EditItem'}}"><i class="fas fa-edit"></i></a>
+              <a class="item-control item-delete" title="{{localize 'Maus.DeleteItem'}}"><i class="fas fa-trash"></i></a>
               <!-- <i class="fas fa-comment-dots list-roll description-roll"></i> -->
             </div>
           </div>
@@ -276,8 +276,8 @@
       <ol class="items-list">
         <li class="item flexrow item-header">
           <div class="item-controls">
-            <a class="item-control item-create" title="Create Item" data-type="item"><i class="fas fa-plus"></i> Add
-              Item</a>
+            <a class="item-control item-create" title="{{localize 'Maus.CreateItem'}}" data-type="item"><i class="fas fa-plus"></i> Add
+              {{localize "Maus.Item"}}</a>
           </div>
         </li>
 
@@ -290,8 +290,8 @@
           <div class="skill-stat">{{item.system.weight}}</div>
           <div class="skill-stat">{{item.system.cost}}</div>
           <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'Maus.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'Maus.DeleteItem'}}"><i class="fas fa-trash"></i></a>
           </div>
         </li>
         {{/each}}

@@ -2,7 +2,7 @@ async function tableByName(name) {
   const pack = game.packs.get("mausritter.tables");
   const tables = pack ? await pack.getDocuments() : [];
   const table = tables.find((t) => t.name === name);
-  if (!table) ui.notifications.warn(`Table ${name} not found.`);
+  if (!table) ui.notifications.warn(`Tabela ${name} não encontrada.`);
   return table;
 }
 
@@ -18,23 +18,23 @@ async function drawTable(name) {
   };
 }
 
-const types = ["Random", "Countryside", "Forest", "River", "Human Town"];
+const types = ["Aleatório", "Campo", "Floresta", "Rio", "Cidade Humana"];
 const options = types.map((s) => `<option value="${s}">${s}</option>`).join("");
 const root = await foundry.applications.api.DialogV2.wait({
-  window: { title: "Select Type" },
-  content: `<h2>Select or Roll Hex Type</h2><select name="stat" id="stat">${options}</select>`,
+  window: { title: "Escolha o Tipo" },
+  content: `<h2>Escolha ou Role o Tipo de Hex</h2><select name="stat" id="stat">${options}</select>`,
   buttons: [
-    { action: "ok", label: "Roll", icon: "fa-solid fa-check", default: true, callback: (_e, _b, d) => d.element },
-    { action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark" }
+    { action: "ok", label: "Rolar", icon: "fa-solid fa-check", default: true, callback: (_e, _b, d) => d.element },
+    { action: "cancel", label: "Cancelar", icon: "fa-solid fa-xmark" }
   ],
   rejectClose: false
 });
 if (!(root instanceof HTMLElement)) return;
 let hexType = root.querySelector("#stat")?.value;
-const randomHex = ["Countryside", "Forest", "River", "Human Town"];
-if (hexType === "Random") hexType = randomHex[Math.floor(Math.random() * randomHex.length)];
+const randomHex = ["Campo", "Floresta", "Rio", "Cidade Humana"];
+if (hexType === "Aleatório") hexType = randomHex[Math.floor(Math.random() * randomHex.length)];
 const landmark = await drawTable(`Hex - ${hexType}`);
-const details = await drawTable("Hex - Landmark Details");
+const details = await drawTable("Hex - Detalhes do Marco");
 const rolls = [landmark.roll, details.roll].filter(Boolean);
 await game.mausritter.postTableCard({
   title: `Hex - ${hexType}`,
